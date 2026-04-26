@@ -1,0 +1,29 @@
+{
+  "env": {
+    "node": true,
+    "es2024": true,
+    "jest": true
+  },
+  "parserOptions": {
+    "ecmaVersion": "latest",
+    "sourceType": "module"
+  },
+  "rules": {
+    "no-eval": "error",
+    "no-implied-eval": "error",
+    "no-new-func": "error",
+    "no-restricted-syntax": [
+      "error",
+      {
+        "selector": "CallExpression[callee.name='eval']",
+        "message": "eval() is banned — OWASP A05 Injection Prevention."
+      },
+      {
+        "selector": "CallExpression[callee.property.name='exec'][callee.object.name='child_process']",
+        "message": "child_process.exec() is banned — use execFile() with explicit args."
+      }
+    ],
+    "no-unused-vars": ["warn", { "argsIgnorePattern": "^_" }],
+    "no-console": "warn"
+  }
+}
